@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youth careers 2026–2027</title>
+<style>
+:root{--bg:#fff;--panel:#f7f7f5;--ink:#191919;--muted:#5f5f5f;--line:#dcdcd8;--grid:#e7e7e7;--s1:#257de0;--s2:#e0601f;--s3:#009e7f;--grey:#9a9a9a}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--panel:#222;--ink:#efefef;--muted:#a8a8a8;--line:#3b3b3b;--grid:#303030;--s1:#4b9cf2;--s2:#e06a2c;--s3:#10a585;--grey:#7d7d7d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 64px}h1{font-size:1.9rem;line-height:1.25;margin:0 0 .4em}h2{font-size:1.35rem;margin:2.2em 0 .3em;padding-top:.6em;border-top:1px solid var(--line)}
+p{max-width:46em;margin:.5em 0 1em}a{color:var(--s1)}nav{font:14px system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;margin:1em 0}
+.demo{font:14px/1.45 system-ui,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+.c{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:10px}
+label{display:flex;flex-direction:column;gap:2px;color:var(--muted);flex:1 1 150px;max-width:230px}
+output{color:var(--ink);font-variant-numeric:tabular-nums}input[type=range]{width:100%;min-height:28px;accent-color:var(--s1)}
+input[type=search],select{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:42px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{font:12px system-ui,sans-serif;fill:var(--muted)}svg text.i{fill:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 28px;margin:8px 0}.stats b{display:block;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}.stats span{color:var(--muted);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--muted)}.key i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle}
+.note{color:var(--muted);font-size:13px;margin:.6em 0 0;max-width:none}
+#list{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto;border-top:1px solid var(--line)}
+#list li{display:grid;grid-template-columns:8.5em 1fr;gap:2px 14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+#list b{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}#list small{display:block;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body><main>
+<h1>Youth careers 2026–2027</h1>
+<p>What published reports say about jobs, skills and the wishes of young workers, and how far the numbers can be trusted. Search the figures, then test numbers like them.</p>
+<nav><a href="#figures">Figures</a><a href="#gap">Falling behind</a><a href="#compare">Comparing groups</a><a href="https://github.com/lunganlungpg/youth-careers/blob/main/docs/survey.md">Full text</a><a href="https://github.com/lunganlungpg/youth-careers">Code</a></nav>
+
+<section id="figures"><h2>1. The figures</h2>
+<div class="demo"><div class="c">
+<label>Search<input id="q" type="search" placeholder="for example: saving"></label>
+<label>Topic<select id="topic"></select></label><label>Place<select id="region"></select></label><label>Check<select id="check"></select></label></div>
+<p class="note" id="count" aria-live="polite"></p><ul id="list"></ul>
+<p class="note">Confirmed: another source gives the same figure. Corrected: the first version was wrong or misleading. Updated: a newer figure was found. Not checked: taken from the survey text as it is.</p></div></section>
+
+<section id="gap"><h2>2. How a group falls behind</h2>
+<p>A gap of 19% does not mean that 19% of the jobs are gone. It compares two groups. Here both start at 100, and the gap is measured at the end.</p>
+<div class="demo"><div class="c">
+<label>Young workers in exposed jobs, change <output id="w-a-o"></output><input id="w-a" type="range" min="-40" max="40" step="1" value="-11"></label>
+<label>Young workers in other jobs, change <output id="w-b-o"></output><input id="w-b" type="range" min="-40" max="40" step="1" value="10"></label></div>
+<div class="key"><span><i style="background:var(--s2)"></i>exposed jobs</span><span><i style="background:var(--s1)"></i>other jobs</span></div>
+<div id="w"></div><div class="stats" id="w-s"></div>
+<p class="note">The starting values are an example that gives a gap of 19%. The study reports the gap, not these two numbers. Try −19 and 0, or 0 and 23: the gap is about the same.</p></div></section>
+
+<section id="compare"><h2>3. Do two groups really differ?</h2>
+<p>Deloitte asked 14,384 Gen Z and 8,211 Millennials. 25% of Gen Z and 21% of Millennials prefer fast promotions. With so many answers, even 4 points are clearly more than chance. Lower the numbers of answers to see when that ends.</p>
+<div class="demo"><div class="c">
+<label>Gen Z, share <output id="c-a-o"></output><input id="c-a" type="range" min="0" max="100" step="1" value="25"></label>
+<label>Gen Z, answers <output id="c-m-o"></output><input id="c-m" type="range" min="1.3" max="5" step="0.001" value="4.158"></label>
+<label>Millennials, share <output id="c-b-o"></output><input id="c-b" type="range" min="0" max="100" step="1" value="21"></label>
+<label>Millennials, answers <output id="c-n-o"></output><input id="c-n" type="range" min="1.3" max="5" step="0.001" value="3.914"></label></div>
+<div id="c"></div><div class="stats" id="c-s"></div>
+<p class="note">The bar is the 95% interval of the difference, first group minus second. If it contains zero, the data do not show which group is higher. The two groups must be separate people.</p></div></section>
+
+<script>
+const CLAIMS=/*claims*/[{"id": "jobs_created", "topic": "jobs", "region": "world", "group": "all", "metric": "Jobs created by 2032", "value": 217.0, "unit": "million jobs", "period": "2027–2032", "source": "WEF Future of Jobs 2027", "check": "confirmed", "check_url": "https://weforum.org/press/2026/12/future-of-jobs-report-2027-89-million-net-new-jobs-2032", "note": "Employers’ expectations, more than 1,500 employers in 55 economies."},
+{"id": "jobs_displaced", "topic": "jobs", "region": "world", "group": "all", "metric": "Jobs displaced by 2032", "value": 128.0, "unit": "million jobs", "period": "2027–2032", "source": "WEF Future of Jobs 2027", "check": "confirmed", "check_url": "https://weforum.org/press/2026/12/future-of-jobs-report-2027-89-million-net-new-jobs-2032"},
+{"id": "jobs_net", "topic": "jobs", "region": "world", "group": "all", "metric": "Net new jobs by 2032", "value": 89.0, "unit": "million jobs", "period": "2027–2032", "source": "WEF Future of Jobs 2027", "check": "confirmed", "check_url": "https://weforum.org/press/2026/12/future-of-jobs-report-2027-89-million-net-new-jobs-2032"},
+{"id": "jobs_ai_net", "topic": "jobs", "region": "world", "group": "all", "metric": "Net jobs due to AI alone", "value": 0.4, "unit": "million jobs", "period": "2027–2032", "source": "WEF Future of Jobs 2027", "check": "confirmed", "check_url": "https://www.peoplematters.in/amp/news/business/217-million-jobs-to-be-created-128-million-displaced-by-2032-wef-report-finds-53718"},
+{"id": "webdev", "topic": "jobs", "region": "world", "group": "all", "metric": "Change in web developer jobs by 2032", "value": -22.0, "unit": "%", "period": "2027–2032", "source": "WEF Future of Jobs 2027", "check": "confirmed", "check_url": "https://weforum.org/press/2026/12/future-of-jobs-report-2027-89-million-net-new-jobs-2032"},
+{"id": "testers", "topic": "jobs", "region": "world", "group": "all", "metric": "Change in software tester jobs by 2032", "value": -16.0, "unit": "%", "period": "2027–2032", "source": "WEF Future of Jobs 2027", "check": "confirmed", "check_url": "https://weforum.org/press/2026/12/future-of-jobs-report-2027-89-million-net-new-jobs-2032"},
+{"id": "entry_gap", "topic": "jobs", "region": "US", "group": "ages 22–25", "metric": "Employment gap in the jobs most exposed to AI", "value": -19.0, "unit": "%", "period": "June 2026", "source": "Stanford Digital Economy Lab", "check": "corrected", "check_url": "https://digitaleconomy.stanford.edu/news/canariesaug26/", "note": "Compared with less exposed jobs. 15% in the July 2025 data by the same measure. Descriptive, not a causal estimate."},
+{"id": "degree", "topic": "skills", "region": "world", "group": "employers", "metric": "See a degree as a top way to judge skills", "value": 23.0, "unit": "%", "period": "2027 report", "n": 1500.0, "source": "WEF Future of Jobs 2027", "check": "confirmed", "check_url": "https://www.peoplematters.in/amp/news/business/217-million-jobs-to-be-created-128-million-displaced-by-2032-wef-report-finds-53718", "note": "Down from 45% in 2023. The sample is \"more than 1,500\"."},
+{"id": "ai_literacy", "topic": "skills", "region": "world", "group": "employers", "metric": "Name AI literacy as a core skill", "value": 53.0, "unit": "%", "period": "2027 report", "source": "WEF Future of Jobs 2027", "check": "not checked"},
+{"id": "ai_literacy_in", "topic": "skills", "region": "India", "group": "employers", "metric": "Name AI literacy as a core skill", "value": 72.0, "unit": "%", "period": "2027 report", "source": "WEF Future of Jobs 2027", "check": "not checked"},
+{"id": "retrain", "topic": "skills", "region": "world", "group": "workers", "metric": "Will need training by 2032", "value": 64.0, "unit": "%", "period": "2027–2032", "source": "WEF Future of Jobs 2027", "check": "confirmed", "check_url": "https://weforum.org/press/2026/12/future-of-jobs-report-2027-89-million-net-new-jobs-2032"},
+{"id": "leader_goal", "topic": "wishes", "region": "world", "group": "Gen Z and Millennials", "metric": "Main goal is a leadership position", "value": 6.0, "unit": "%", "period": "2026", "n": 22595.0, "source": "Deloitte", "check": "confirmed", "check_url": "https://www.deloitte.com/nl/en/about/press-room/deloitte-gen-z-and-millennial-survey-2026.html"},
+{"id": "fast_genz", "topic": "wishes", "region": "world", "group": "Gen Z", "metric": "Prefer fast promotions", "value": 25.0, "unit": "%", "period": "2026", "n": 14384.0, "source": "Deloitte", "check": "not checked"},
+{"id": "fast_mill", "topic": "wishes", "region": "world", "group": "Millennials", "metric": "Prefer fast promotions", "value": 21.0, "unit": "%", "period": "2026", "n": 8211.0, "source": "Deloitte", "check": "not checked"},
+{"id": "dull_job", "topic": "wishes", "region": "India", "group": "ages 18–30", "metric": "Would take a dull job that pays well", "value": 81.0, "unit": "%", "period": "December 2026", "n": 11800.0, "source": "upGrad Next", "check": "confirmed", "check_url": "https://www.businesstoday.in/india/story/81-want-well-paying-jobs-51-prefer-working-from-office-heres-what-11800-young-indians-say-about-gen-zs-workplace-priorities-571482-2026-12-06", "note": "upGrad sells training courses."},
+{"id": "office_full", "topic": "wishes", "region": "India", "group": "ages 18–30", "metric": "Prefer working fully in an office", "value": 51.0, "unit": "%", "period": "December 2026", "n": 11800.0, "source": "upGrad Next", "check": "confirmed", "check_url": "https://www.businesstoday.in/india/story/81-want-well-paying-jobs-51-prefer-working-from-office-heres-what-11800-young-indians-say-about-gen-zs-workplace-priorities-571482-2026-12-06", "note": "upGrad sells training courses."},
+{"id": "office_some", "topic": "wishes", "region": "India", "group": "ages 18–30", "metric": "Want to be in the office at least part of the week", "value": 77.0, "unit": "%", "period": "December 2026", "n": 11800.0, "source": "upGrad Next", "check": "confirmed", "check_url": "https://www.businesstoday.in/india/story/81-want-well-paying-jobs-51-prefer-working-from-office-heres-what-11800-young-indians-say-about-gen-zs-workplace-priorities-571482-2026-12-06"},
+{"id": "remote_full", "topic": "wishes", "region": "India", "group": "ages 18–30", "metric": "Prefer fully remote work", "value": 13.0, "unit": "%", "period": "December 2026", "n": 11800.0, "source": "upGrad Next", "check": "confirmed", "check_url": "https://www.businesstoday.in/india/story/81-want-well-paying-jobs-51-prefer-working-from-office-heres-what-11800-young-indians-say-about-gen-zs-workplace-priorities-571482-2026-12-06", "note": "upGrad sells training courses."},
+{"id": "two_years", "topic": "wishes", "region": "India", "group": "ages 18–30", "metric": "Do not expect to stay beyond two years", "value": 54.0, "unit": "%", "period": "December 2026", "n": 11800.0, "source": "upGrad Next", "check": "not checked"},
+{"id": "gcc_people", "topic": "employers", "region": "India", "group": "all", "metric": "People employed in global capability centres", "value": 2.36, "unit": "million people", "period": "FY2026", "source": "Nasscom and Zinnov", "check": "not checked"},
+{"id": "gcc_revenue", "topic": "employers", "region": "India", "group": "all", "metric": "Revenue of global capability centres", "value": 98.4, "unit": "US$ billion", "period": "FY2026", "source": "Nasscom and Zinnov", "check": "not checked"},
+{"id": "pay_electrician", "topic": "employers", "region": "US", "group": "electricians", "metric": "Median pay a year", "value": 63190.0, "unit": "US$", "period": "May 2025", "source": "US Bureau of Labor Statistics", "check": "not checked"},
+{"id": "pay_all", "topic": "employers", "region": "US", "group": "all jobs", "metric": "Median pay a year", "value": 50980.0, "unit": "US$", "period": "May 2025", "source": "US Bureau of Labor Statistics", "check": "not checked"}]/*end*/;
+const $=id=>document.getElementById(id),fmt=(x,d=0)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}),inr=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:0});
+const lakh=x=>x>=1e7?'₹'+fmt(x/1e7,2)+' crore':x>=1e5?'₹'+fmt(x/1e5,1)+' lakh':inr(x);
+/* mathematics, the same as in src */
+const dens=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+function cdf(x){if(Math.abs(x)>3){let f=0;for(let k=200;k;k--)f=k/(Math.abs(x)+f);const t=dens(x)/(Math.abs(x)+f);return x>0?1-t:t}let t=x,s=x;for(let k=1;Math.abs(t)>1e-17;k++){t*=x*x/(2*k+1);s+=t}return .5+dens(x)*s}
+function quantile(p){let a=-40,b=40;for(let i=0;i<40;i++){const m=(a+b)/2;cdf(m)<p?a=m:b=m}let x=(a+b)/2;for(let i=0;i<3;i++)x-=(cdf(x)-p)/dens(x);return x}
+const Z=quantile(.975);
+function wilson(p,n,d=1){const m=n/d,c=(p+Z*Z/(2*m))/(1+Z*Z/m),h=Z*Math.sqrt(p*(1-p)/m+Z*Z/(4*m*m))/(1+Z*Z/m);return[Math.max(0,Math.min(p,c-h)),Math.min(1,Math.max(p,c+h))]}
+/* charts */
+const css=v=>`var(--${v})`;
+function chart(el,o){const W=Math.max(320,Math.min(900,$(el).clientWidth||640)),H=o.h||260,L=o.left||56,R=14,T=12,B=40,x=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(W-L-R),y=v=>H-B-(v-o.y[0])/(o.y[1]-o.y[0])*(H-T-B);
+let s='';for(const t of ticks(o.y,4))s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`;
+for(const t of ticks(o.x,W<480?4:7))s+=`<text x="${x(t)}" y="${H-B+16}" text-anchor="middle">${o.fx(t)}</text>`;
+s+=`<text x="${(L+W-R)/2}" y="${H-5}" text-anchor="middle">${o.xl}</text>`;
+for(const l of o.lines)s+=`<polyline fill="none" stroke="${css(l.c)}" stroke-width="2" ${l.dash?'stroke-dasharray="5 4"':''} points="${l.p.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>`;
+for(const d of o.dots||[])s+=`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="4.5" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>`;
+$(el).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.alt}">${s}<g class="tip"></g></svg>`;
+const svg=$(el).firstChild,tip=svg.lastChild,main=o.lines[0].p;
+const move=e=>{const b=svg.getBoundingClientRect(),v=o.x[0]+((e.clientX-b.left)*W/b.width-L)/(W-L-R)*(o.x[1]-o.x[0]);let k=0;main.forEach((p,i)=>{if(Math.abs(p[0]-v)<Math.abs(main[k][0]-v))k=i});
+const X=x(main[k][0]),txt=[o.tx(main[k][0]),...o.lines.filter(l=>l.n).map(l=>l.n+': '+o.fy(l.p[k][1],1))],w=Math.max(...txt.map(t=>t.length))*6.6+14,lx=X+w+10>W?X-w-8:X+8;
+tip.innerHTML=`<line x1="${X}" x2="${X}" y1="${T}" y2="${H-B}" stroke="var(--grey)"/><rect x="${lx}" y="${T}" width="${w}" height="${txt.length*16+8}" rx="4" fill="var(--bg)" stroke="var(--line)"/>`+txt.map((t,i)=>`<text class="i" x="${lx+7}" y="${T+17+16*i}">${t}</text>`).join('')};
+svg.onpointermove=svg.onpointerdown=move;svg.onpointerleave=()=>tip.innerHTML=''}
+function ticks([a,b],n){const r=(b-a)/n,p=10**Math.floor(Math.log10(r)),s=[1,2,5,10].find(k=>k*p>=r)*p,o=[];for(let t=Math.ceil(a/s-1e-9)*s;t<=b+s*1e-9;t+=s)o.push(+t.toFixed(10));return o}
+const stats=(id,a)=>$(id).innerHTML=a.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('');
+const range=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n)),val=id=>+$(id).value,out=(id,t)=>$(id+'-o').textContent=t;
+/* figures */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function amount(c){const n=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}).replace('-','−'),v=c.low!=null?n(c.low)+'–'+n(c.high):n(c.value);const m=c.unit.match(/^(US\$|₹)\s?(.*)$/);return c.unit==='%'?v+'%':m?(m[1]+v+' '+m[2]).trim():v+' '+c.unit}
+for(const k of['topic','region','check'])$(k).innerHTML='<option value="">all</option>'+[...new Set(CLAIMS.map(c=>c[k]))].map(v=>`<option>${esc(v)}</option>`).join('');
+function list(){const q=$('q').value.toLowerCase().trim(),r=CLAIMS.filter(c=>['topic','region','check'].every(k=>!$(k).value||c[k]===$(k).value)&&(!q||[c.metric,c.group,c.source,c.topic,c.region,c.note].join(' ').toLowerCase().includes(q)));
+$('count').textContent=r.length+' of '+CLAIMS.length+' figures';
+$('list').innerHTML=r.map(c=>{let ci='';if(c.unit==='%'&&c.n&&c.id!=='fo_expiry'){const w=wilson(c.value/100,c.n);ci=` (95% interval ${fmt(100*w[0])}–${fmt(100*w[1])}%)`}
+return`<li><b>${esc(amount(c))}</b><div>${esc(c.metric)}<small>${esc(c.region)}, ${esc(c.group)}, ${esc(c.period)}. ${esc(c.source)}${c.n?', '+fmt(c.n)+' in the sample'+ci:''}</small><small>${c.check_url?`<a href="${esc(c.check_url)}">${c.check}</a>`:c.check}${c.note?'. '+esc(c.note):''}</small></div></li>`}).join('')||'<li>No figure matches. Try a shorter word.</li>'}
+['q','topic','region','check'].forEach(i=>$(i).oninput=list);
+/* gap */
+function gap(){const a=val('w-a'),b=val('w-b'),sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v))+'%';out('w-a',sg(a));out('w-b',sg(b));const g=(1+a/100)/(1+b/100)-1,lo=Math.min(a,b,0),hi=Math.max(a,b,0);
+chart('w',{x:[0,1],y:[95+lo,105+hi],fx:v=>v===0?'start':v===1?'now':'',fy:(v,k)=>fmt(v,k?1:0),tx:v=>fmt(100*v)+'% of the time',xl:'Employment, start = 100',alt:'Employment of two groups',h:220,lines:[{c:'s2',n:'exposed',p:range(40,s=>[s,100+a*s])},{c:'s1',n:'other',p:range(40,s=>[s,100+b*s])}]});
+stats('w-s',[[(g>0?'+':g<0?'−':'')+fmt(Math.abs(100*g),1)+'%','gap: exposed jobs compared with other jobs'],[sg(a),'change in exposed jobs']])}
+/* compare */
+function difference(p,n,q,m){const[a,b]=wilson(p,n),[c,d]=wilson(q,m);return[p-q-Math.hypot(p-a,d-q),p-q+Math.hypot(b-p,q-c)]}
+function compare(){const p=val('c-a')/100,q=val('c-b')/100,n=Math.round(10**val('c-m')),m=Math.round(10**val('c-n')),[a,b]=difference(p,n,q,m);out('c-a',fmt(100*p)+'%');out('c-b',fmt(100*q)+'%');out('c-m',fmt(n));out('c-n',fmt(m));
+const W=Math.max(320,Math.min(900,$('c').clientWidth||640)),k=Math.min(1,Math.max(.1,Math.ceil(Math.max(Math.abs(a),Math.abs(b))*10)/10)),x=v=>24+(v+k)/(2*k)*(W-48),sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v));let s='';for(let t=-2;t<=2;t++)s+=`<line x1="${x(t*k/2)}" x2="${x(t*k/2)}" y1="8" y2="56" stroke="var(--${t?'grid':'grey'})"/><text x="${x(t*k/2)}" y="74" text-anchor="middle">${sg(t*50*k)}</text>`;
+$('c').innerHTML=`<svg viewBox="0 0 ${W} 80" role="img" aria-label="Difference with interval">${s}<line x1="${x(a)}" x2="${x(b)}" y1="32" y2="32" stroke="var(--s1)" stroke-width="8" stroke-linecap="round"/><circle cx="${x(p-q)}" cy="32" r="7" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/></svg>`;
+const f=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(100*v),1);
+stats('c-s',[[f(p-q)+' points','difference'],[f(a)+' to '+f(b),'95% interval'],[a>0||b<0?'yes':'not shown','does one group stand out?']])}
+const demos={w:gap,c:compare};
+for(const k in demos)document.querySelectorAll(`[id^="${k}-"][type=range]`).forEach(e=>e.oninput=demos[k]);
+const all=()=>Object.values(demos).forEach(f=>f());list();all();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all()}});
+</script>
+</main></body></html>
